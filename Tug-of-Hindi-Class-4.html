@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tug of War: Hindi - Grade 4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #e3f5ff 0%, #b8e6ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .home-btn {
+            background: white;
+            color: #4facfe;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title-section {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .game-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2196F3;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1800px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .team-panel {
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            min-height: 450px;
+            width: 100%;
+        }
+
+        .team1-panel {
+            background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+        }
+
+        .team2-panel {
+            background: linear-gradient(135deg, #EF5350 0%, #E53935 100%);
+        }
+
+        .team-header {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .team-name {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .team1-panel .team-name {
+            color: #1976D2;
+        }
+
+        .team2-panel .team-name {
+            color: #D32F2F;
+        }
+
+        .score-badge {
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .team1-panel .score-badge {
+            color: #1976D2;
+            border: 4px solid #1976D2;
+        }
+
+        .team2-panel .score-badge {
+            color: #D32F2F;
+            border: 4px solid #D32F2F;
+        }
+
+        .question-box {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .question-text {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+            text-align: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            border-color: #999;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+            animation: correctPulse 0.5s;
+        }
+
+        .option-btn.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+            animation: incorrectShake 0.5s;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .question-counter {
+            text-align: center;
+            color: white;
+            font-size: 1.2em;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .start-screen h1 {
+            font-size: 4em;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .play-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 25px 60px;
+            font-size: 2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        .game-over {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .game-over-content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+        }
+
+        .game-over h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .game-over p {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .playground {
+            grid-column: 1 / -1;
+            background: linear-gradient(to bottom, #87CEEB 0%, #90EE90 70%, #8B4513 70%, #8B4513 100%);
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 250px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .rope-container {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 15px;
+            transform: translateY(-50%);
+        }
+
+        .rope {
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #8B4513 0px,
+                #A0522D 10px,
+                #8B4513 20px
+            );
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .character {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4em;
+            transition: left 0.5s ease;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.3));
+        }
+
+        .team1-character {
+            left: 15%;
+        }
+
+        .team2-character {
+            left: 85%;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .status-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-label {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .status-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .timer {
+            color: #2196F3;
+        }
+
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-text {
+                font-size: 2em;
+            }
+            
+            .character {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button class="home-btn" onclick="location.href='index.html'">
+            🏠 Home
+        </button>
+        <div style="color: white; font-size: 1.3em; font-weight: bold;">Hindi Tug of War</div>
+        <div style="width: 150px;"></div>
+    </div>
+
+    <div class="start-screen" id="startScreen">
+        <h1>🎮 HINDI TUG OF WAR 🎮</h1>
+        <button class="play-btn" onclick="startGame()">PLAY GAME</button>
+    </div>
+
+    <div class="game-over" id="gameOver">
+        <div class="game-over-content">
+            <h2 id="winnerText">🏆 WINNER 🏆</h2>
+            <p id="finalScore">Final Score</p>
+            <button class="play-btn" onclick="restartGame()">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <div class="title-section">
+        <div class="game-title">Hindi Challenge - Grade 4</div>
+    </div>
+
+    <div class="main-container">
+        <div class="playground">
+            <div class="rope-container">
+                <div class="rope"></div>
+                <div class="character team1-character" id="team1Character">🔵</div>
+                <div class="character team2-character" id="team2Character">🔴</div>
+            </div>
+        </div>
+
+        <div class="team-panel team1-panel">
+            <div class="team-header">
+                <div class="team-name">TEAM 1</div>
+                <div class="score-badge" id="team1ScoreBadge">0</div>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-text" id="team1Question">Question will appear here</div>
+            </div>
+            
+            <div class="options-container" id="team1Options"></div>
+            
+            <div class="question-counter" id="team1Counter">Question: 0/10</div>
+        </div>
+
+        <div class="team-panel team2-panel">
+            <div class="team-header">
+                <div class="team-name">TEAM 2</div>
+                <div class="score-badge" id="team2ScoreBadge">0</div>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-text" id="team2Question">Question will appear here</div>
+            </div>
+            
+            <div class="options-container" id="team2Options"></div>
+            
+            <div class="question-counter" id="team2Counter">Question: 0/10</div>
+        </div>
+
+        <div class="status-bar" style="grid-column: 1 / -1;">
+            <div class="status-item">
+                <div class="status-label">TEAM 1 SCORE</div>
+                <div class="status-value" id="team1Score">0</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">TIME ELAPSED</div>
+                <div class="status-value timer" id="timer">00:00</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">TEAM 2 SCORE</div>
+                <div class="status-value" id="team2Score">0</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gameState = {
+            team1: { score: 0, currentQuestion: 0, canAnswer: false },
+            team2: { score: 0, currentQuestion: 0, canAnswer: false },
+            gameStarted: false,
+            startTime: null
+        };
+
+        // Helper function to shuffle array
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Helper function to create options with random correct answer position
+        function createRandomOptions(correctAnswer, wrongOptions) {
+            // Shuffle so correct answer can be in any position
+            return shuffleArray([correctAnswer, ...wrongOptions]);
+        }
+
+        // Five different question sets for Team 1 - Hindi Grade 4
+        // CAREFULLY REVIEWED: Each question has ONLY ONE correct answer
+        const team1QuestionSets = [
+            // Set 1 - विलोम व पर्यायवाची (कठिन शब्द)
+            [
+                { question: "'विजय' का विलोम क्या है?", answer: "पराजय", wrongOptions: ["सफलता", "संघर्ष"] },
+                { question: "'आरंभ' का विलोम क्या है?", answer: "अंत", wrongOptions: ["मध्य", "प्रारंभ"] },
+                { question: "'शत्रु' का पर्यायवाची शब्द है:", answer: "दुश्मन", wrongOptions: ["मित्र", "सखा"] },
+                { question: "'शीघ्र' का पर्यायवाची शब्द है:", answer: "जल्दी", wrongOptions: ["धीरे", "विलंब"] },
+                { question: "'कोमल' का विलोम क्या है?", answer: "कठोर", wrongOptions: ["मुलायम", "नरम"] },
+                { question: "'निर्धन' का पर्यायवाची शब्द है:", answer: "गरीब", wrongOptions: ["धनवान", "अमीर"] },
+                { question: "'प्रशंसा' का विलोम क्या है?", answer: "निंदा", wrongOptions: ["तारीफ", "सम्मान"] },
+                { question: "'वीर' का पर्यायवाची शब्द है:", answer: "बहादुर", wrongOptions: ["कायर", "डरपोक"] },
+                { question: "'उदार' का विलोम क्या है?", answer: "कंजूस", wrongOptions: ["दानी", "दयालु"] },
+                { question: "'चतुर' का पर्यायवाची शब्द है:", answer: "होशियार", wrongOptions: ["मूर्ख", "अनजान"] }
+            ],
+            // Set 2 - संज्ञा के भेद व सर्वनाम
+            [
+                { question: "'दिल्ली' किस प्रकार की संज्ञा है?", answer: "व्यक्तिवाचक संज्ञा", wrongOptions: ["जातिवाचक संज्ञा", "भाववाचक संज्ञा"] },
+                { question: "'ईमानदारी' किस प्रकार की संज्ञा है?", answer: "भाववाचक संज्ञा", wrongOptions: ["जातिवाचक संज्ञा", "व्यक्तिवाचक संज्ञा"] },
+                { question: "'लड़का', 'शहर' जैसे शब्द किस संज्ञा के उदाहरण हैं?", answer: "जातिवाचक संज्ञा", wrongOptions: ["व्यक्तिवाचक संज्ञा", "भाववाचक संज्ञा"] },
+                { question: "'वह पढ़ता है' - इस वाक्य में 'वह' कौन सा सर्वनाम है?", answer: "पुरुषवाचक सर्वनाम", wrongOptions: ["प्रश्नवाचक सर्वनाम", "निश्चयवाचक सर्वनाम"] },
+                { question: "'कौन आया?' में 'कौन' किस प्रकार का सर्वनाम है?", answer: "प्रश्नवाचक सर्वनाम", wrongOptions: ["पुरुषवाचक सर्वनाम", "संबंधवाचक सर्वनाम"] },
+                { question: "'सेना' शब्द किस प्रकार की संज्ञा है?", answer: "समूहवाचक संज्ञा", wrongOptions: ["व्यक्तिवाचक संज्ञा", "भाववाचक संज्ञा"] },
+                { question: "'मैं', 'तुम', 'वह' — ये शब्द क्या कहलाते हैं?", answer: "सर्वनाम", wrongOptions: ["संज्ञा", "विशेषण"] },
+                { question: "'मिठास' शब्द किस संज्ञा का उदाहरण है?", answer: "भाववाचक संज्ञा", wrongOptions: ["जातिवाचक संज्ञा", "व्यक्तिवाचक संज्ञा"] },
+                { question: "'गंगा' किस प्रकार की संज्ञा है?", answer: "व्यक्तिवाचक संज्ञा", wrongOptions: ["जातिवाचक संज्ञा", "भाववाचक संज्ञा"] },
+                { question: "'यह मेरी किताब है' में 'यह' कौन सा सर्वनाम है?", answer: "निश्चयवाचक सर्वनाम", wrongOptions: ["प्रश्नवाचक सर्वनाम", "पुरुषवाचक सर्वनाम"] }
+            ],
+            // Set 3 - काल (वर्तमान, भूत, भविष्य)
+            [
+                { question: "'राम खाना खाता है' किस काल का वाक्य है?", answer: "वर्तमान काल", wrongOptions: ["भूत काल", "भविष्य काल"] },
+                { question: "'राम ने खाना खाया' किस काल का वाक्य है?", answer: "भूत काल", wrongOptions: ["वर्तमान काल", "भविष्य काल"] },
+                { question: "'राम खाना खाएगा' किस काल का वाक्य है?", answer: "भविष्य काल", wrongOptions: ["वर्तमान काल", "भूत काल"] },
+                { question: "'मैं जाऊँगा' — यह किस काल में है?", answer: "भविष्य काल", wrongOptions: ["वर्तमान काल", "भूत काल"] },
+                { question: "'वह गया था' — यह किस काल में है?", answer: "भूत काल", wrongOptions: ["वर्तमान काल", "भविष्य काल"] },
+                { question: "'बच्चे खेलते हैं' — यह किस काल में है?", answer: "वर्तमान काल", wrongOptions: ["भूत काल", "भविष्य काल"] },
+                { question: "काल के कितने भेद होते हैं?", answer: "तीन", wrongOptions: ["दो", "चार"] },
+                { question: "'सीता पढ़ रही है' — यह किस काल में है?", answer: "वर्तमान काल", wrongOptions: ["भूत काल", "भविष्य काल"] },
+                { question: "'हम कल जायेंगे' — यह किस काल का वाक्य है?", answer: "भविष्य काल", wrongOptions: ["वर्तमान काल", "भूत काल"] },
+                { question: "'उसने पत्र लिखा' — यह किस काल का वाक्य है?", answer: "भूत काल", wrongOptions: ["वर्तमान काल", "भविष्य काल"] }
+            ],
+            // Set 4 - मुहावरे व विशेषण
+            [
+                { question: "'आँखें खुलना' मुहावरे का अर्थ है:", answer: "सचेत होना", wrongOptions: ["सो जाना", "रोना"] },
+                { question: "'नाक में दम करना' मुहावरे का अर्थ है:", answer: "बहुत परेशान करना", wrongOptions: ["खुश करना", "चुप रहना"] },
+                { question: "'दाँतों तले उंगली दबाना' मुहावरे का अर्थ है:", answer: "आश्चर्यचकित होना", wrongOptions: ["डर जाना", "हँसना"] },
+                { question: "'मीठे' शब्द में कौन सा विशेषण है?", answer: "गुणवाचक विशेषण", wrongOptions: ["संख्यावाचक विशेषण", "परिमाणवाचक विशेषण"] },
+                { question: "'दस लड़के' में 'दस' कौन सा विशेषण है?", answer: "संख्यावाचक विशेषण", wrongOptions: ["गुणवाचक विशेषण", "परिमाणवाचक विशेषण"] },
+                { question: "'कुछ दूध' में 'कुछ' कौन सा विशेषण है?", answer: "परिमाणवाचक विशेषण", wrongOptions: ["संख्यावाचक विशेषण", "गुणवाचक विशेषण"] },
+                { question: "'सिर पर पैर रखकर भागना' मुहावरे का अर्थ है:", answer: "बहुत तेज़ भागना", wrongOptions: ["धीरे चलना", "आराम करना"] },
+                { question: "'नौ दो ग्यारह होना' मुहावरे का अर्थ है:", answer: "भाग जाना", wrongOptions: ["सो जाना", "खेलना"] },
+                { question: "जो शब्द संज्ञा की विशेषता बताए उसे क्या कहते हैं?", answer: "विशेषण", wrongOptions: ["क्रिया", "सर्वनाम"] },
+                { question: "'कान खड़े होना' मुहावरे का अर्थ है:", answer: "सतर्क हो जाना", wrongOptions: ["सो जाना", "हँसना"] }
+            ],
+            // Set 5 - वचन, लिंग व एक शब्द
+            [
+                { question: "'गुरु' का बहुवचन क्या है?", answer: "गुरुजन", wrongOptions: ["गुरुओं", "गुरु"] },
+                { question: "'माली' का स्त्रीलिंग क्या है?", answer: "मालिन", wrongOptions: ["मालकिन", "मालीनी"] },
+                { question: "'जो पढ़ना-लिखना नहीं जानता' उसे एक शब्द में क्या कहते हैं?", answer: "अनपढ़", wrongOptions: ["विद्वान", "ज्ञानी"] },
+                { question: "'जो सबकुछ जानता हो' उसे एक शब्द में क्या कहते हैं?", answer: "सर्वज्ञ", wrongOptions: ["अज्ञानी", "मूर्ख"] },
+                { question: "'नेता' का बहुवचन क्या है?", answer: "नेतागण", wrongOptions: ["नेताओं", "नेता"] },
+                { question: "'साधु' का स्त्रीलिंग क्या है?", answer: "साध्वी", wrongOptions: ["साधुनी", "साधिन"] },
+                { question: "'जिसकी कोई सीमा न हो' उसे एक शब्द में क्या कहते हैं?", answer: "असीम", wrongOptions: ["सीमित", "विशाल"] },
+                { question: "'सिंह' का स्त्रीलिंग क्या है?", answer: "सिंहनी", wrongOptions: ["बाघिन", "हथिनी"] },
+                { question: "'छात्र' का स्त्रीलिंग क्या है?", answer: "छात्रा", wrongOptions: ["शिक्षिका", "विद्यार्थी"] },
+                { question: "'बालक' का बहुवचन क्या है?", answer: "बालकगण", wrongOptions: ["बालकों", "बालक"] }
+            ]
+        ];
+
+        // Five different question sets for Team 2 - Hindi Grade 4
+        // CAREFULLY REVIEWED: Each question has ONLY ONE correct answer
+        const team2QuestionSets = [
+            // Set 1 - विलोम व पर्यायवाची (कठिन शब्द)
+            [
+                { question: "'जीत' का विलोम क्या है?", answer: "हार", wrongOptions: ["सफलता", "विजय"] },
+                { question: "'सुख' का विलोम क्या है?", answer: "दुःख", wrongOptions: ["आनंद", "खुशी"] },
+                { question: "'मित्र' का पर्यायवाची शब्द है:", answer: "सखा", wrongOptions: ["शत्रु", "दुश्मन"] },
+                { question: "'धन' का पर्यायवाची शब्द है:", answer: "दौलत", wrongOptions: ["गरीबी", "अभाव"] },
+                { question: "'कठिन' का विलोम क्या है?", answer: "सरल", wrongOptions: ["जटिल", "मुश्किल"] },
+                { question: "'सुंदर' का पर्यायवाची शब्द है:", answer: "रूपवान", wrongOptions: ["कुरूप", "भद्दा"] },
+                { question: "'निंदा' का विलोम क्या है?", answer: "प्रशंसा", wrongOptions: ["आलोचना", "बुराई"] },
+                { question: "'बुद्धिमान' का पर्यायवाची शब्द है:", answer: "समझदार", wrongOptions: ["मूर्ख", "नादान"] },
+                { question: "'दानी' का विलोम क्या है?", answer: "कंजूस", wrongOptions: ["उदार", "दयालु"] },
+                { question: "'तीव्र' का पर्यायवाची शब्द है:", answer: "तेज", wrongOptions: ["धीमा", "मंद"] }
+            ],
+            // Set 2 - संज्ञा के भेद व सर्वनाम
+            [
+                { question: "'मुंबई' किस प्रकार की संज्ञा है?", answer: "व्यक्तिवाचक संज्ञा", wrongOptions: ["जातिवाचक संज्ञा", "भाववाचक संज्ञा"] },
+                { question: "'बुढ़ापा' किस प्रकार की संज्ञा है?", answer: "भाववाचक संज्ञा", wrongOptions: ["जातिवाचक संज्ञा", "व्यक्तिवाचक संज्ञा"] },
+                { question: "'नदी', 'पर्वत' जैसे शब्द किस संज्ञा के उदाहरण हैं?", answer: "जातिवाचक संज्ञा", wrongOptions: ["व्यक्तिवाचक संज्ञा", "भाववाचक संज्ञा"] },
+                { question: "'भीड़' शब्द किस प्रकार की संज्ञा है?", answer: "समूहवाचक संज्ञा", wrongOptions: ["व्यक्तिवाचक संज्ञा", "भाववाचक संज्ञा"] },
+                { question: "'तुम कहाँ जा रहे हो?' में 'तुम' कौन सा सर्वनाम है?", answer: "पुरुषवाचक सर्वनाम", wrongOptions: ["प्रश्नवाचक सर्वनाम", "निश्चयवाचक सर्वनाम"] },
+                { question: "'क्या हुआ?' में 'क्या' किस प्रकार का सर्वनाम है?", answer: "प्रश्नवाचक सर्वनाम", wrongOptions: ["पुरुषवाचक सर्वनाम", "संबंधवाचक सर्वनाम"] },
+                { question: "'वह मेरी बहन है' में 'वह' कौन सा सर्वनाम है?", answer: "निश्चयवाचक सर्वनाम", wrongOptions: ["प्रश्नवाचक सर्वनाम", "पुरुषवाचक सर्वनाम"] },
+                { question: "'सच्चाई' शब्द किस संज्ञा का उदाहरण है?", answer: "भाववाचक संज्ञा", wrongOptions: ["जातिवाचक संज्ञा", "व्यक्तिवाचक संज्ञा"] },
+                { question: "'यमुना' किस प्रकार की संज्ञा है?", answer: "व्यक्तिवाचक संज्ञा", wrongOptions: ["जातिवाचक संज्ञा", "भाववाचक संज्ञा"] },
+                { question: "'हम', 'हमलोग' — ये शब्द क्या कहलाते हैं?", answer: "सर्वनाम", wrongOptions: ["संज्ञा", "क्रिया"] }
+            ],
+            // Set 3 - काल (वर्तमान, भूत, भविष्य)
+            [
+                { question: "'सीता गाना गाती है' किस काल का वाक्य है?", answer: "वर्तमान काल", wrongOptions: ["भूत काल", "भविष्य काल"] },
+                { question: "'सीता ने गाना गाया' किस काल का वाक्य है?", answer: "भूत काल", wrongOptions: ["वर्तमान काल", "भविष्य काल"] },
+                { question: "'सीता गाना गाएगी' किस काल का वाक्य है?", answer: "भविष्य काल", wrongOptions: ["वर्तमान काल", "भूत काल"] },
+                { question: "'हम खेलेंगे' — यह किस काल में है?", answer: "भविष्य काल", wrongOptions: ["वर्तमान काल", "भूत काल"] },
+                { question: "'वे आए थे' — यह किस काल में है?", answer: "भूत काल", wrongOptions: ["वर्तमान काल", "भविष्य काल"] },
+                { question: "'पक्षी उड़ते हैं' — यह किस काल में है?", answer: "वर्तमान काल", wrongOptions: ["भूत काल", "भविष्य काल"] },
+                { question: "'मैं लिख रहा हूँ' — यह किस काल में है?", answer: "वर्तमान काल", wrongOptions: ["भूत काल", "भविष्य काल"] },
+                { question: "'कल परीक्षा होगी' — यह किस काल का वाक्य है?", answer: "भविष्य काल", wrongOptions: ["वर्तमान काल", "भूत काल"] },
+                { question: "'उसने खाना बनाया' — यह किस काल का वाक्य है?", answer: "भूत काल", wrongOptions: ["वर्तमान काल", "भविष्य काल"] },
+                { question: "भूतकाल किसे कहते हैं?", answer: "बीते समय की क्रिया को", wrongOptions: ["आने वाले समय की क्रिया को", "वर्तमान समय की क्रिया को"] }
+            ],
+            // Set 4 - मुहावरे व विशेषण
+            [
+                { question: "'हाथ पैर मारना' मुहावरे का अर्थ है:", answer: "कोशिश करना", wrongOptions: ["आराम करना", "सो जाना"] },
+                { question: "'आँखों में धूल झोंकना' मुहावरे का अर्थ है:", answer: "धोखा देना", wrongOptions: ["मदद करना", "सच बोलना"] },
+                { question: "'खून पसीना एक करना' मुहावरे का अर्थ है:", answer: "कड़ी मेहनत करना", wrongOptions: ["आराम करना", "सोना"] },
+                { question: "'सुनहरे' शब्द में कौन सा विशेषण है?", answer: "गुणवाचक विशेषण", wrongOptions: ["संख्यावाचक विशेषण", "परिमाणवाचक विशेषण"] },
+                { question: "'पाँच किताबें' में 'पाँच' कौन सा विशेषण है?", answer: "संख्यावाचक विशेषण", wrongOptions: ["गुणवाचक विशेषण", "परिमाणवाचक विशेषण"] },
+                { question: "'थोड़ा पानी' में 'थोड़ा' कौन सा विशेषण है?", answer: "परिमाणवाचक विशेषण", wrongOptions: ["संख्यावाचक विशेषण", "गुणवाचक विशेषण"] },
+                { question: "'दाल में कुछ काला होना' मुहावरे का अर्थ है:", answer: "कुछ गड़बड़ होना", wrongOptions: ["सब ठीक होना", "खुश होना"] },
+                { question: "'मुँह में पानी आना' मुहावरे का अर्थ है:", answer: "बहुत लालच होना", wrongOptions: ["गुस्सा आना", "डर लगना"] },
+                { question: "जो शब्द क्रिया की विशेषता बताए उसे क्या कहते हैं?", answer: "क्रिया विशेषण", wrongOptions: ["संज्ञा", "सर्वनाम"] },
+                { question: "'पेट में चूहे दौड़ना' मुहावरे का अर्थ है:", answer: "बहुत भूख लगना", wrongOptions: ["नींद आना", "थकान होना"] }
+            ],
+            // Set 5 - वचन, लिंग व एक शब्द
+            [
+                { question: "'देवता' का बहुवचन क्या है?", answer: "देवतागण", wrongOptions: ["देवताओं", "देवता"] },
+                { question: "'धोबी' का स्त्रीलिंग क्या है?", answer: "धोबिन", wrongOptions: ["धोबिनी", "धोबिका"] },
+                { question: "'जो कठिनाई से समझ आए' उसे एक शब्द में क्या कहते हैं?", answer: "दुर्बोध", wrongOptions: ["सरल", "स्पष्ट"] },
+                { question: "'जो देखा न जा सके' उसे एक शब्द में क्या कहते हैं?", answer: "अदृश्य", wrongOptions: ["दृश्य", "स्पष्ट"] },
+                { question: "'विद्यार्थी' का बहुवचन क्या है?", answer: "विद्यार्थीगण", wrongOptions: ["विद्यार्थियों", "विद्यार्थी"] },
+                { question: "'बाघ' का स्त्रीलिंग क्या है?", answer: "बाघिन", wrongOptions: ["बाघनी", "शेरनी"] },
+                { question: "'जिसका आकार बहुत बड़ा हो' उसे एक शब्द में क्या कहते हैं?", answer: "विशाल", wrongOptions: ["छोटा", "संकीर्ण"] },
+                { question: "'हंस' का स्त्रीलिंग क्या है?", answer: "हंसिनी", wrongOptions: ["हंसनी", "बत्तख"] },
+                { question: "'लेखक' का स्त्रीलिंग क्या है?", answer: "लेखिका", wrongOptions: ["लेखकिनी", "विद्वान"] },
+                { question: "'शिशु' का बहुवचन क्या है?", answer: "शिशुगण", wrongOptions: ["शिशुओं", "शिशु"] }
+            ]
+        ];
+
+        // Track used sets to avoid repetition
+        let usedSets = [];
+        let selectedSetIndex;
+
+        // Function to get a new set index (different from previous ones)
+        function getNewSetIndex() {
+            if (usedSets.length >= 5) {
+                // All sets used, reset
+                usedSets = [];
+            }
+            
+            let availableSets = [0, 1, 2, 3, 4].filter(i => !usedSets.includes(i));
+            let newIndex = availableSets[Math.floor(Math.random() * availableSets.length)];
+            usedSets.push(newIndex);
+            
+            return newIndex;
+        }
+
+        // Initialize with a random set
+        selectedSetIndex = getNewSetIndex();
+        let team1Questions = team1QuestionSets[selectedSetIndex].map(q => ({
+            question: q.question,
+            answer: q.answer,
+            options: createRandomOptions(q.answer, q.wrongOptions)
+        }));
+        let team2Questions = team2QuestionSets[selectedSetIndex].map(q => ({
+            question: q.question,
+            answer: q.answer,
+            options: createRandomOptions(q.answer, q.wrongOptions)
+        }));
+
+        function startGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            gameState.gameStarted = true;
+            gameState.startTime = Date.now();
+            
+            loadQuestion('team1');
+            loadQuestion('team2');
+            startTimer();
+        }
+
+        function loadQuestion(team) {
+            const questionIndex = gameState[team].currentQuestion;
+            const questions = team === 'team1' ? team1Questions : team2Questions;
+            
+            if (questionIndex < questions.length) {
+                const questionData = questions[questionIndex];
+                document.getElementById(`${team}Question`).textContent = questionData.question;
+                document.getElementById(`${team}Counter`).textContent = `Question: ${questionIndex + 1}/10`;
+                
+                // Create options with shuffled positions
+                const optionsContainer = document.getElementById(`${team}Options`);
+                optionsContainer.innerHTML = '';
+                
+                questionData.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.className = 'option-btn';
+                    button.textContent = option;
+                    button.onclick = () => checkAnswer(team, option, questionData.answer, button);
+                    optionsContainer.appendChild(button);
+                });
+                
+                gameState[team].canAnswer = true;
+            } else {
+                checkGameOver();
+            }
+        }
+
+        function checkAnswer(team, selectedAnswer, correctAnswer, clickedButton) {
+            if (!gameState[team].canAnswer) return;
+            
+            gameState[team].canAnswer = false;
+            const optionsContainer = document.getElementById(`${team}Options`);
+            const allButtons = optionsContainer.querySelectorAll('.option-btn');
+            
+            // Disable all buttons
+            allButtons.forEach(btn => btn.disabled = true);
+            
+            if (selectedAnswer === correctAnswer) {
+                clickedButton.classList.add('correct');
+                gameState[team].score++;
+                document.getElementById(`${team}Score`).textContent = gameState[team].score;
+                document.getElementById(`${team}ScoreBadge`).textContent = gameState[team].score;
+            } else {
+                clickedButton.classList.add('incorrect');
+                // Highlight the correct answer
+                allButtons.forEach(btn => {
+                    if (btn.textContent === correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            gameState[team].currentQuestion++;
+            
+            setTimeout(() => {
+                loadQuestion(team);
+                updateRopePosition();
+            }, 2000);
+        }
+
+        function updateRopePosition() {
+            const team1Char = document.getElementById('team1Character');
+            const team2Char = document.getElementById('team2Character');
+            const scoreDiff = gameState.team2.score - gameState.team1.score;
+            const maxMove = 35;
+            const movePercent = Math.max(-maxMove, Math.min(maxMove, scoreDiff * 5));
+
+            team1Char.style.left = `${15 + movePercent}%`;
+            team2Char.style.left = `${85 + movePercent}%`;
+        }
+
+        function checkGameOver() {
+            if (gameState.team1.currentQuestion >= 10 && gameState.team2.currentQuestion >= 10) {
+                setTimeout(endGame, 500);
+            }
+        }
+
+        function endGame() {
+            const gameOverDiv = document.getElementById('gameOver');
+            const winnerText = document.getElementById('winnerText');
+            const finalScore = document.getElementById('finalScore');
+
+            if (gameState.team1.score > gameState.team2.score) {
+                winnerText.textContent = '🏆 TEAM 1 WINS! 🏆';
+                winnerText.style.color = '#1976D2';
+            } else if (gameState.team2.score > gameState.team1.score) {
+                winnerText.textContent = '🏆 TEAM 2 WINS! 🏆';
+                winnerText.style.color = '#D32F2F';
+            } else {
+                winnerText.textContent = '🤝 IT\'S A TIE! 🤝';
+                winnerText.style.color = '#FF9800';
+            }
+
+            finalScore.textContent = `Final Score - Team 1: ${gameState.team1.score} | Team 2: ${gameState.team2.score}`;
+            gameOverDiv.style.display = 'flex';
+        }
+
+        function restartGame() {
+            // Get a NEW set index (different from previous)
+            selectedSetIndex = getNewSetIndex();
+            
+            // Load new question sets with randomized options
+            team1Questions = team1QuestionSets[selectedSetIndex].map(q => ({
+                question: q.question,
+                answer: q.answer,
+                options: createRandomOptions(q.answer, q.wrongOptions)
+            }));
+            team2Questions = team2QuestionSets[selectedSetIndex].map(q => ({
+                question: q.question,
+                answer: q.answer,
+                options: createRandomOptions(q.answer, q.wrongOptions)
+            }));
+            
+            // Reset game state
+            gameState.team1 = { score: 0, currentQuestion: 0, canAnswer: false };
+            gameState.team2 = { score: 0, currentQuestion: 0, canAnswer: false };
+            gameState.gameStarted = false;
+            gameState.startTime = null;
+            
+            // Reset UI
+            document.getElementById('team1Score').textContent = '0';
+            document.getElementById('team2Score').textContent = '0';
+            document.getElementById('team1ScoreBadge').textContent = '0';
+            document.getElementById('team2ScoreBadge').textContent = '0';
+            document.getElementById('timer').textContent = '00:00';
+            document.getElementById('team1Character').style.left = '15%';
+            document.getElementById('team2Character').style.left = '85%';
+            
+            // Hide game over screen and start new game
+            document.getElementById('gameOver').style.display = 'none';
+            startGame();
+        }
+
+        function startTimer() {
+            setInterval(() => {
+                if (gameState.gameStarted && gameState.startTime) {
+                    const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+                    const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                    const seconds = (elapsed % 60).toString().padStart(2, '0');
+                    document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+                }
+            }, 1000);
+        }
+
+        // Initialize character positions
+        document.getElementById('team1Character').style.left = '15%';
+        document.getElementById('team2Character').style.left = '85%';
+    </script>
+</body>
+</html>
